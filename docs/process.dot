@@ -1,0 +1,24 @@
+digraph Process {
+  rankdir=TB; bgcolor="white";
+  node [fontname="DejaVu Sans", fontsize=11];
+  edge [fontname="DejaVu Sans", fontsize=10, color="#5a6b78"];
+
+  start [shape=circle, width=0.3, label="", style=filled, fillcolor="#1e5d4c"];
+  end   [shape=doublecircle, width=0.3, label="", style=filled, fillcolor="#e8743b"];
+
+  a [shape=box, style="rounded,filled", fillcolor="#dceee7", color="#2f8f6f", label="Запрос рекомендаций\n(user_id)"];
+  b [shape=box, style="rounded,filled", fillcolor="#dceee7", color="#2f8f6f", label="Выгрузка истории\nпросмотров и избранного"];
+  c [shape=diamond, style=filled, fillcolor="#fff6e8", color="#e8a13b", label="Достаточно\nданных?", height=1.1, width=1.8];
+  d [shape=box, style="rounded,filled", fillcolor="#dceee7", color="#2f8f6f", label="Построение матрицы\nвзаимодействий"];
+  e [shape=box, style="rounded,filled", fillcolor="#dceee7", color="#2f8f6f", label="Косинусная похожесть\nобъектов"];
+  f [shape=box, style="rounded,filled", fillcolor="#dceee7", color="#2f8f6f", label="Предсказание score,\nисключение просмотренных"];
+  g [shape=box, style="rounded,filled", fillcolor="#fbe3d6", color="#e8743b", label="Контентный фолбэк\n(по последнему объекту)"];
+  h [shape=box, style="rounded,filled", fillcolor="#dceee7", color="#2f8f6f", label="Сортировка по score,\nвыдача top-K"];
+
+  start -> a -> b -> c;
+  c -> d [label="да"];
+  c -> g [label="нет (холодный старт)"];
+  d -> e -> f -> h;
+  g -> h;
+  h -> end;
+}

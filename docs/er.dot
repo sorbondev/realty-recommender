@@ -1,0 +1,17 @@
+digraph ER {
+  rankdir=LR; bgcolor="white";
+  node [shape=record, fontname="DejaVu Sans", fontsize=10, style=filled, fillcolor="#f0f6f4", color="#1e5d4c"];
+  edge [fontname="DejaVu Sans", fontsize=9, color="#5a6b78", arrowhead=crow, arrowtail=none, dir=both, arrowtail=tee];
+
+  users [label="{users|+ id : PK\l email : UQ\l name\l created_at\l}"];
+  props [label="{properties|+ id : PK\l title\l deal_type\l property_type\l price\l rooms, area, floor\l city, address\l latitude, longitude\l metro\l is_active\l}"];
+  views [label="{view_history|+ id : PK\l user_id : FK\l property_id : FK\l weight\l viewed_at\l}"];
+  favs  [label="{favorites|+ id : PK\l user_id : FK\l property_id : FK\l created_at\l}"];
+  prefs [label="{user_preferences|+ id : PK\l user_id : FK\l deal_type, price_max\l rooms, city\l center_lat, center_lon\l radius_km\l}"];
+
+  users -> views [label="1..*"];
+  props -> views [label="1..*"];
+  users -> favs  [label="1..*"];
+  props -> favs  [label="1..*"];
+  users -> prefs [label="1..1"];
+}

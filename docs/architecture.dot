@@ -1,0 +1,28 @@
+digraph Arch {
+  rankdir=TB; bgcolor="white"; compound=true;
+  node [fontname="DejaVu Sans", fontsize=11, shape=box, style="rounded,filled"];
+  edge [fontname="DejaVu Sans", fontsize=10, color="#5a6b78"];
+  graph [fontname="DejaVu Sans"];
+
+  user [label="Браузер\nпользователя", fillcolor="#eef3f1", color="#7a8896"];
+
+  subgraph cluster_fe { label="Контейнер frontend"; color="#2f8f6f"; style=rounded; fontsize=11;
+    fe [label="React SPA (Vite)\n+ nginx", fillcolor="#dceee7", color="#2f8f6f"]; }
+
+  subgraph cluster_be { label="Контейнер backend"; color="#1e5d4c"; style=rounded; fontsize=11;
+    api [label="FastAPI\n(routers)", fillcolor="#dceee7", color="#1e5d4c"];
+    rec [label="Сервис\nрекомендаций\n(numpy/scipy)", fillcolor="#cfe7dc", color="#1e5d4c"];
+    geo [label="Геосервис\n(geopy)", fillcolor="#cfe7dc", color="#1e5d4c"];
+    ya  [label="Сервис\nЯндекс.Карт", fillcolor="#cfe7dc", color="#1e5d4c"];
+  }
+  subgraph cluster_db { label="Контейнер db"; color="#34618a"; style=rounded; fontsize=11;
+    db [label="PostgreSQL", shape=cylinder, fillcolor="#dce8f3", color="#34618a"]; }
+
+  yandex [label="API Яндекс.Карт\n(внешний сервис)", fillcolor="#fbe3d6", color="#e8743b", style="rounded,filled,dashed"];
+
+  user -> fe [label="HTTPS"];
+  fe -> api [label="REST /api"];
+  api -> rec; api -> geo; api -> ya;
+  api -> db [label="SQLAlchemy ORM"];
+  ya -> yandex [label="геокодер\n(или заглушка)", style=dashed];
+}

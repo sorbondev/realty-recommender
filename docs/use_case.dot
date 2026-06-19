@@ -1,0 +1,24 @@
+digraph UseCase {
+  rankdir=LR; bgcolor="white";
+  node [fontname="DejaVu Sans", fontsize=11];
+  edge [fontname="DejaVu Sans", fontsize=10, color="#5a6b78"];
+  graph [fontname="DejaVu Sans"];
+
+  actorU [shape=none, label="Пользователь", fontsize=12];
+  actorA [shape=none, label="Администратор", fontsize=12];
+
+  subgraph cluster_sys {
+    label="Рекомендательная система недвижимости"; labelloc="t";
+    style="rounded,filled"; fillcolor="#f0f6f4"; color="#1e5d4c"; fontsize=12;
+    UC1 [shape=ellipse, style=filled, fillcolor="#dceee7", color="#2f8f6f", label="Поиск с\nфильтрами"];
+    UC2 [shape=ellipse, style=filled, fillcolor="#dceee7", color="#2f8f6f", label="Геопоиск\nпо радиусу"];
+    UC3 [shape=ellipse, style=filled, fillcolor="#dceee7", color="#2f8f6f", label="Просмотр\nобъекта"];
+    UC4 [shape=ellipse, style=filled, fillcolor="#dceee7", color="#2f8f6f", label="Получить\nрекомендации"];
+    UC5 [shape=ellipse, style=filled, fillcolor="#dceee7", color="#2f8f6f", label="Добавить\nв избранное"];
+    UC6 [shape=ellipse, style=filled, fillcolor="#dceee7", color="#2f8f6f", label="Задать\nпредпочтения"];
+    UC7 [shape=ellipse, style=filled, fillcolor="#fbe3d6", color="#e8743b", label="Управление\nкаталогом"];
+  }
+  actorU -> UC1; actorU -> UC2; actorU -> UC3; actorU -> UC4; actorU -> UC5; actorU -> UC6;
+  actorA -> UC7;
+  UC4 -> UC3 [label="«include»", style=dashed];
+}

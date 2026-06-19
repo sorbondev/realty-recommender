@@ -1,0 +1,27 @@
+digraph Class {
+  rankdir=TB; bgcolor="white";
+  node [shape=record, fontname="DejaVu Sans", fontsize=10, style=filled];
+  edge [fontname="DejaVu Sans", fontsize=9, color="#5a6b78"];
+
+  CR [fillcolor="#dceee7", color="#1e5d4c",
+      label="{CollaborativeRecommender|- min_interactions\l- matrix : ndarray\l- similarity : ndarray\l|+ fit(interactions)\l+ recommend(user, k) : list\l}"];
+  Geo [fillcolor="#dceee7", color="#1e5d4c",
+      label="{geo (модуль)|+ distance_km(...)\l+ within_radius(...)\l}"];
+  Ya [fillcolor="#dceee7", color="#1e5d4c",
+      label="{yandex_maps (модуль)|+ geocode(address)\l+ map_config()\l}"];
+
+  User [fillcolor="#f0f6f4", color="#34618a",
+      label="{User|+ id, name, email\l+ created_at\l}"];
+  Prop [fillcolor="#f0f6f4", color="#34618a",
+      label="{Property|+ id, title, price\l+ rooms, area, type\l+ latitude, longitude\l}"];
+  View [fillcolor="#f0f6f4", color="#34618a",
+      label="{ViewHistory|+ user_id, property_id\l+ weight, viewed_at\l}"];
+  Fav [fillcolor="#f0f6f4", color="#34618a",
+      label="{Favorite|+ user_id, property_id\l}"];
+
+  User -> View [arrowhead=diamond, dir=back, label="1..*"];
+  Prop -> View [arrowhead=diamond, dir=back, label="1..*"];
+  User -> Fav [arrowhead=diamond, dir=back, label="1..*"];
+  CR -> View [style=dashed, label="обучается на", arrowhead=vee];
+  Geo -> Prop [style=dashed, label="фильтрует", arrowhead=vee];
+}
